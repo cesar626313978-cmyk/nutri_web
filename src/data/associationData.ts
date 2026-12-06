@@ -5,6 +5,8 @@ import {
   UpcomingGuide,
   GuideResource,
   Article,
+  LibraryCategory,
+  LibraryResourceCard,
 } from '../types';
 
 export const INSTITUTIONAL_DATA = {
@@ -19,8 +21,10 @@ export const INSTITUTIONAL_DATA = {
   secondaryMotto: 'Una alimentación más comprensible y accesible para cada familia',
   nature:
     'Asociación sin ánimo de lucro de ámbito estatal, acogida a la Ley Orgánica 1/2002, de 22 de marzo, reguladora del Derecho de Asociación.',
-  year: 'Noviembre de 2026',
+  year: '22 de noviembre de 2026',
   logoUrl: '/assets/aistudio/logo_horiz_tran_sin_c690c1cd.png',
+  squareLogoUrl: '/assets/aistudio/Logotipo_nutridiversa_cuadrado-removebg-preview_123d2a34.png',
+  heroDiagramUrl: '/assets/aistudio/image_5dfe48e5.png',
   nationalRegistry: {
     number: '632919',
     section: 'Sección 1',
@@ -31,13 +35,11 @@ export const INSTITUTIONAL_DATA = {
     cifCode: 'G22670707',
   },
   headquarters: {
-    address: 'C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante (España)',
-    street: 'Calle Polop, número 30, Escalera 1, 4.º O',
-    postalCode: '03015',
+    address: 'Sede en Alicante',
     city: 'Alicante',
     province: 'Alicante',
     country: 'España',
-    display: 'C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante',
+    display: 'Sede en Alicante',
   },
   contact: {
     email: 'info@nutridiversa.org',
@@ -54,7 +56,7 @@ export const INSTITUTIONAL_DATA = {
   natureAndLimits:
     'Proyecto exclusivamente educativo y comunitario en fase de preparación. No ofrece diagnósticos médicos, dietas personalizadas ni tratamientos clínicos.',
   fiscalNote:
-    'Información fiscal transparente: NutriDiversa es una asociación sin ánimo de lucro inscrita en el Registro Nacional de Asociaciones. Actualmente se encuentra en su fase inicial de actividad y no cuenta todavía con la declaración de utilidad pública prevista en la Ley 49/2002, por lo que las cuotas y aportaciones no generan derecho a deducción fiscal en el IRPF o Impuesto de Sociedades. Emitimos el correspondiente justificante oficial de pago o aportación.',
+    'Información fiscal transparente: NutriDiversa es una asociación sin ánimo de lucro inscrita en el Registro Nacional de Asociaciones (nº 632919). Actualmente se encuentra en su fase inicial de actividad y no cuenta todavía con la declaración de utilidad pública prevista en la Ley 49/2002, por lo que las cuotas y aportaciones no generan derecho a deducción fiscal en el IRPF o Impuesto de Sociedades. Emitimos el correspondiente justificante oficial de pago o aportación.',
   statutes: {
     art5_6:
       'Educación alimentaria accesible e iniciativas comunitarias para personas con discapacidad, autismo, enfermedades raras y situaciones de dependencia.',
@@ -70,48 +72,48 @@ export const INSTITUTIONAL_DATA = {
 };
 
 /**
- * 2.1. Corrección Urgente 1: Composición Literal de la Junta Directiva (PROHIBIDO ALTERAR)
+ * Composición Literal de la Junta Directiva (PROHIBIDO ALTERAR)
  */
 export const BOARD_MEMBERS: BoardMember[] = [
   {
     role: 'Presidencia',
     name: 'Inmaculada Checa Lorente',
-    duty: 'Representación institucional de la asociación, dirección de la Asamblea General y de la Junta Directiva, e impulso de los fines estatutarios a nivel estatal.',
+    duty: 'Representación institucional de NutriDiversa. Licenciada en Derecho y Graduada en Nutrición Humana y Dietética. Máster Universitario en Condicionantes Genéticos, Nutricionales y Ambientales del Crecimiento y Desarrollo, Nutrenvigen G+D Factors.',
     bio: 'Desempeña la Presidencia de la Asociación de Nutrición en la Discapacidad (NutriDiversa) de forma gratuita y sin remuneración.',
     easyReadingBio: 'Ocupa la Presidencia de NutriDiversa y representa a la asociación.',
   },
   {
     role: 'Secretaría',
-    name: 'Silvia Andrea Costa Méndez',
-    duty: 'Coordinación administrativa, custodia de libros oficiales, actas y registro de personas asociadas, y tramitación de comunicaciones y solicitudes.',
+    name: 'Silvia Andrea Costa',
+    duty: 'Documentación y acuerdos de la asociación. Técnica Superior en Educación Infantil.',
     bio: 'Desempeña la Secretaría de la Junta Directiva de forma gratuita y sin remuneración.',
     easyReadingBio: 'Ocupa la Secretaría. Coordina la documentación y atiende las solicitudes recibidas.',
   },
   {
     role: 'Tesorería',
-    name: 'César Hernández Moreno',
-    duty: 'Gestión económica, contable y presupuestaria, administración de cuotas y aportaciones, emisión de justificantes de pago y formulación de cuentas anuales.',
+    name: 'César Hernández',
+    duty: 'Seguimiento de las cuentas de la asociación. Encargado en una clínica veterinaria.',
     bio: 'Desempeña la Tesorería de la Junta Directiva de forma gratuita y sin remuneración.',
     easyReadingBio: 'Ocupa la Tesorería. Gestiona el presupuesto y emite los justificantes de pago.',
   },
   {
-    role: 'Vocalía 1',
-    name: 'Almudena Gómez de Cadiñanos Sastre',
-    duty: 'Apoyo al desarrollo de los programas educativos, proyectos de nutrición inclusiva y comisiones de trabajo de la Junta Directiva.',
-    bio: 'Desempeña la Vocalía 1 de la Junta Directiva de forma gratuita y sin remuneración.',
-    easyReadingBio: 'Ocupa la Vocalía 1 y colabora en el desarrollo de los proyectos educativos.',
+    role: 'Vocalía',
+    name: 'Almudena Gómez de Cadiñanos',
+    duty: 'Creadora de contenidos para el pódcast de NutriDiversa. Graduada en Nutrición Humana y Dietética. Máster en Nutrición, Medicina y Salud Hormonal en la Mujer.',
+    bio: 'Desempeña la Vocalía de la Junta Directiva de forma gratuita y sin remuneración.',
+    easyReadingBio: 'Ocupa la Vocalía y colabora en el desarrollo de los proyectos educativos.',
   },
   {
-    role: 'Vocalía 2',
-    name: 'Victoria Muñoz Bañón',
-    duty: 'Impulso de la participación social, relación con familias y entidades colaboradoras y apoyo a las actividades comunitarias de la asociación.',
-    bio: 'Desempeña la Vocalía 2 de la Junta Directiva de forma gratuita y sin remuneración.',
-    easyReadingBio: 'Ocupa la Vocalía 2 y apoya las actividades con familias y entidades.',
+    role: 'Vocalía',
+    name: 'Victoria Muñoz Bañón («Vicky»)',
+    duty: 'Creadora de contenidos para las redes sociales de NutriDiversa. Graduada en Nutrición Humana y Dietética. Máster en Alimentación en la Actividad Física y el Deporte.',
+    bio: 'Desempeña la Vocalía de la Junta Directiva de forma gratuita y sin remuneración.',
+    easyReadingBio: 'Ocupa la Vocalía y apoya las actividades con familias y entidades.',
   },
 ];
 
 /**
- * FRANJA 3: BANDA DE CONFIANZA (DATOS VERIFICADOS)
+ * FRANJA 3: CONFIANZA (DATOS VERIFICADOS BREVES - Sin direcciones particulares)
  */
 export const TRUST_BAND_ITEMS = [
   {
@@ -123,99 +125,264 @@ export const TRUST_BAND_ITEMS = [
     value: 'Ámbito estatal',
   },
   {
-    label: 'Sede',
-    value: 'Alicante',
+    label: 'Ubicación',
+    value: 'Sede en Alicante',
   },
   {
     label: 'Enfoque',
-    value: 'Educación alimentaria accesible y participativa (no asistencial ni clínica)',
+    value: 'Información alimentaria accesible y participativa (no asistencial ni clínica)',
   },
 ];
 
 /**
  * FRANJA 4: QUÉ HACEMOS (#que-hacemos)
+ * Redacción transparente en tercera persona / propósito fundacional (entidad de reciente creación)
  */
 export const WHAT_WE_DO_LINES = [
   {
     id: 'informacion-accesible',
     title: 'Información accesible',
     description:
-      'Adaptamos conocimientos sobre alimentación y nutrición a un lenguaje claro, cotidiano y libre de tecnicismos innecesarios.',
+      'Se busca adaptar conocimientos sobre alimentación y nutrición a un lenguaje claro, cotidiano y libre de tecnicismos innecesarios.',
   },
   {
     id: 'escucha-participacion',
     title: 'Escucha y participación',
     description:
-      'Partimos de las experiencias reales de las personas con discapacidad, sus familias y personas cuidadoras antes de diseñar cualquier recurso.',
+      'Se parte de las experiencias reales de las personas con discapacidad, sus familias y personas cuidadoras antes de diseñar cualquier recurso.',
   },
   {
     id: 'educacion-alimentaria',
     title: 'Educación alimentaria',
     description:
-      'Impulsamos talleres, guías prácticas y actividades comunitarias que respetan los distintos perfiles sensoriales, motores o cognitivos.',
+      'Se proyecta impulsar talleres, guías prácticas y actividades informativas que respeten los distintos perfiles sensoriales, motores o cognitivos.',
   },
   {
     id: 'trabajo-entidades',
     title: 'Trabajo con entidades',
     description:
-      'Colaboramos con asociaciones, centros educativos, universidades y profesionales para sumar conocimiento y llegar a más familias.',
+      'Se promueve la colaboración con asociaciones, centros educativos, universidades y profesionales para sumar conocimiento y llegar a más familias.',
+  },
+];
+
+/**
+ * FRANJA 5: BIBLIOTECA NUTRIDIVERSA (#biblioteca)
+ * 6 categorías exactas en el orden obligatorio de la Auditoría portada 22/11/2026
+ */
+export const LIBRARY_CATEGORIES: LibraryCategory[] = [
+  {
+    id: 'alimentacion-salud-general',
+    anchorId: 'cat-alimentacion-salud-general',
+    name: 'Alimentación y salud general',
+  },
+  {
+    id: 'discapacidad-intelectual-desarrollo',
+    anchorId: 'cat-discapacidad-intelectual-desarrollo',
+    name: 'Discapacidad intelectual y del desarrollo',
+  },
+  {
+    id: 'autismo',
+    anchorId: 'cat-autismo',
+    name: 'Autismo',
+  },
+  {
+    id: 'discapacidad-fisica-neurologica-deglucion',
+    anchorId: 'cat-discapacidad-fisica-neurologica-deglucion',
+    name: 'Discapacidad física, neurológica y deglución',
+  },
+  {
+    id: 'discapacidad-sensorial',
+    anchorId: 'cat-discapacidad-sensorial',
+    name: 'Discapacidad sensorial',
+  },
+  {
+    id: 'enfermedades-raras',
+    anchorId: 'cat-enfermedades-raras',
+    name: 'Enfermedades raras',
+  },
+];
+
+/**
+ * ÚNICAMENTE las 10 fichas iniciales verificadas de la Biblioteca NutriDiversa (formato uniforme)
+ */
+export const LIBRARY_RESOURCES: LibraryResourceCard[] = [
+  {
+    id: 1,
+    categoryId: 'alimentacion-salud-general',
+    categoryName: 'Alimentación y salud general',
+    entity: 'Agencia Española de Seguridad Alimentaria y Nutrición (AESAN)',
+    title: 'Recomendaciones dietéticas saludables y sostenibles',
+    summary:
+      'Orientaciones oficiales de referencia nutricional en España que sirven de base para adaptar menús cotidianos en hogares y centros de apoyo a personas con discapacidad.',
+    metadata:
+      'Tipo: portal y guía oficial · Publicación: 2022 · Destinatarios: familias y personas cuidadoras · Revisión web: 22/11/2026',
+    url: 'https://aesan.gob.es/nutricion/recomendaciones-dieteticas',
+  },
+  {
+    id: 2,
+    categoryId: 'alimentacion-salud-general',
+    categoryName: 'Alimentación y salud general',
+    entity: 'Agencia Española de Seguridad Alimentaria y Nutrición (AESAN)',
+    title: 'Recursos de alimentación saludable para el entorno familiar',
+    summary:
+      'Materiales visuales y documentos públicos sobre planificación de comidas saludables en la infancia y adolescencia, útiles como apoyo visual para familias de menores con necesidades de apoyo.',
+    metadata:
+      'Tipo: colección de recursos · Publicación: 2023 · Destinatarios: familias y apoyos cotidianos · Revisión web: 22/11/2026',
+    url: 'https://aesan.gob.es/nutricion/recomendaciones-dieteticas/familias',
+  },
+  {
+    id: 3,
+    categoryId: 'discapacidad-intelectual-desarrollo',
+    categoryName: 'Discapacidad intelectual y del desarrollo',
+    entity: 'Plena inclusión España',
+    title: 'Guías de salud para todos en lectura fácil',
+    summary:
+      'Colección de documentos de promoción de la salud y hábitos cotidianos adaptados a Lectura Fácil y validados directamente por personas con discapacidad intelectual y del desarrollo.',
+    metadata:
+      'Tipo: colección en Lectura Fácil · Publicación: 2020 · Destinatarios: personas con discapacidad intelectual y familias · Revisión web: 22/11/2026',
+    url: 'https://www.buenaspracticas.plenainclusion.org/practicas/guias-de-salud-para-todos-en-lectura-facil',
+  },
+  {
+    id: 4,
+    categoryId: 'autismo',
+    categoryName: 'Autismo',
+    entity: 'Confederación Autismo España',
+    title: 'Alimentación y autismo sin falsos mitos',
+    summary:
+      'Información basada en la evidencia científica sobre alimentación en el espectro autista que desmiente dietas milagro o restrictivas sin indicación médica.',
+    metadata:
+      'Tipo: portal informativo · Publicación: 2023 · Destinatarios: familias y personas autistas · Revisión web: 22/11/2026',
+    url: 'https://autismo.org.es/el-autismo/preguntas-frecuentes/',
+  },
+  {
+    id: 5,
+    categoryId: 'autismo',
+    categoryName: 'Autismo',
+    entity: 'Confederación Autismo España',
+    title: 'El cuidado de mi salud',
+    summary:
+      'Guía práctica y accesible sobre promoción de la salud para personas en el espectro autista, con apartados específicos sobre alimentación saludable, bienestar y apoyos cotidianos.',
+    metadata:
+      'Tipo: guía en PDF · Publicación: 2022 · Destinatarios: personas con autismo, familias y apoyos · Revisión web: 22/11/2026',
+    url: 'https://autismo.org.es/wp-content/uploads/2022/05/guia_el_cuidado_de_mi_salud_a5_web.pdf',
+  },
+  {
+    id: 6,
+    categoryId: 'discapacidad-fisica-neurologica-deglucion',
+    categoryName: 'Discapacidad física, neurológica y deglución',
+    entity: 'Centro de Referencia Estatal de Atención al Daño Cerebral (CEADAC - IMSERSO)',
+    title: 'Guía de nutrición de personas con disfagia',
+    summary:
+      'Documento práctico sobre dificultades en la deglución (disfagia neurógena), adaptación segura de texturas y consistencias, hidratación y postura durante las comidas.',
+    metadata:
+      'Tipo: guía técnica y familiar · Publicación: 2017 · Destinatarios: personas con disfagia, familias y cuidadores · Revisión web: 22/11/2026',
+    url: 'https://ceadac.imserso.es/web/ceadac/informacion-documentacion/base-datos-ceadac/informacion-de-la-publicacion/-/asset_publisher/i2QqNX6zWINA/content/gu%C3%ADa-de-nutrici%C3%B3n-de-personas-con-disfagia-2017/20123?redirect=%2Fweb%2Fceadac%2Finformacion-documentacion%2Fbase-datos-ceadac',
+  },
+  {
+    id: 7,
+    categoryId: 'discapacidad-fisica-neurologica-deglucion',
+    categoryName: 'Discapacidad física, neurológica y deglución',
+    entity: 'Sanidad de Castilla y León (Sacyl) y Federación ASPACE Castilla y León',
+    title: 'Alimentación en parálisis cerebral y trastornos neurológicos',
+    summary:
+      'Guía especializada sobre alimentación segura, deglución y apoyo nutricional en personas con parálisis cerebral y discapacidades neurológicas afines.',
+    metadata:
+      'Tipo: guía institucional · Publicación: 2018 · Destinatarios: familias, cuidadores y profesionales · Revisión web: 22/11/2026',
+    url: 'https://www.saludcastillayleon.es/profesionales/en/coordinacion-sociosanitaria/noticias-12de21/federacion-aspace-castellano-leonesa-publicado-guia-correct',
+  },
+  {
+    id: 8,
+    categoryId: 'discapacidad-sensorial',
+    categoryName: 'Discapacidad sensorial',
+    entity: 'Comité Científico de la AESAN',
+    title: 'Discapacidad visual, hábitos alimentarios y estado nutricional',
+    summary:
+      'Informe oficial que analiza las barreras en la compra, etiquetado, preparación de alimentos y estado nutricional en personas con discapacidad visual.',
+    metadata:
+      'Tipo: informe científico en PDF · Publicación: 2021 · Destinatarios: personas con discapacidad visual y profesionales · Revisión web: 22/11/2026',
+    url: 'https://www.aesan.gob.es/AECOSAN/docs/documentos/seguridad_alimentaria/evaluacion_riesgos/informes_comite/DISCAPACIDAD_VISUAL.pdf',
+  },
+  {
+    id: 9,
+    categoryId: 'enfermedades-raras',
+    categoryName: 'Enfermedades raras',
+    entity: 'Orphanet (Consorcio Europeo de Enfermedades Raras)',
+    title: 'Base de conocimiento sobre enfermedades raras',
+    summary:
+      'Directorio oficial en español con información revisada por expertos sobre enfermedades poco frecuentes, muchas de ellas con implicaciones metabólicas, digestivas o nutricionales.',
+    metadata:
+      'Tipo: base de datos oficial · Publicación: actualización continua · Destinatarios: personas afectadas, familias y profesionales · Revisión web: 22/11/2026',
+    url: 'https://www.orpha.net/es/disease/list',
+  },
+  {
+    id: 10,
+    categoryId: 'enfermedades-raras',
+    categoryName: 'Enfermedades raras',
+    entity:
+      'Centro de Referencia Estatal de Atención a Personas con Enfermedades Raras y sus Familias (CREER - IMSERSO)',
+    title: 'Enfermedades raras en la escuela',
+    summary:
+      'Guía práctica de orientación para facilitar la inclusión educativa, la coordinación con las familias y la atención a necesidades específicas de alimentación y salud en el entorno escolar.',
+    metadata:
+      'Tipo: guía en PDF · Publicación: 2016 · Destinatarios: familias y comunidad educativa · Revisión web: 22/11/2026',
+    url: 'https://creenfermedadesraras.imserso.es/documents/20123/758170/enfermedadesrarasescuelacreer.pdf/e1d964d3-b23f-14f3-8afe-e120511ef7c4?t=1651603567047',
   },
 ];
 
 export const NATIONAL_ACTION_SCOPES = [
   {
-    id: 'discapacidad-general',
-    title: 'Discapacidad intelectual, física y sensorial',
+    id: 'discapacidad-intelectual-desarrollo',
+    title: 'Discapacidad intelectual y del desarrollo',
     description:
-      'Adaptación de guías nutricionales, apoyos cotidianos y entornos de comida para fomentar la autonomía y prevenir dificultades asociadas.',
+      'Adaptación de guías nutricionales, apoyos cotidianos y entornos de comida para fomentar la autonomía y la comprensión.',
   },
   {
     id: 'tea',
-    title: 'Trastorno del Espectro del Autismo (TEA)',
+    title: 'Autismo',
     description:
-      'Orientación ante la hiper o hiporreactividad sensorial, selectividad alimentaria y estructuración de rutinas predecibles en la mesa.',
+      'Orientación ante la selectividad alimentaria, el procesamiento sensorial, los malestares digestivos frecuentes y la estructuración de rutinas predecibles en la mesa.',
   },
   {
-    id: 'enfermedades-raras-dependencia',
-    title: 'Enfermedades raras y situaciones de dependencia',
+    id: 'discapacidad-fisica-neurologica-sensorial',
+    title: 'Discapacidad física, neurológica, sensorial y deglución',
     description:
-      'Educación alimentaria cotidiana para personas y familias que afrontan necesidades de apoyo específicas en su alimentación diaria.',
+      'Información accesible sobre consistencias seguras, barreras sensoriales y adaptación del entorno alimentario.',
   },
   {
-    id: 'apoyo-respiro-familias',
-    title: 'Apoyo a familias y personas cuidadoras',
+    id: 'enfermedades-raras-familias',
+    title: 'Enfermedades raras, dependencia y apoyo a familias',
     description:
-      'Traducción de la evidencia científica a materiales comprensibles, prácticos y pensados para acompañar a quienes cuidan cada día.',
+      'Traducción de la evidencia científica a materiales comprensibles y prácticos para las personas, sus familias y quienes las acompañan.',
   },
 ];
 
 /**
- * FRANJA 5: 4 pasos del proyecto piloto
+ * FRANJA 6: 4 pasos del primer proyecto piloto
  */
 export const PILOT_STEPS_HOME = [
   {
     number: 1,
-    title: 'Escuchamos',
+    title: 'Escuchar',
     description:
-      'Recogemos experiencias, dificultades cotidianas y prioridades de madres, padres, tutores y personas cuidadoras.',
+      'Recoger experiencias, dificultades alimentarias y nutricionales, malestares digestivos frecuentes y prioridades de madres, padres, tutores y personas cuidadoras.',
   },
   {
     number: 2,
-    title: 'Preparamos',
+    title: 'Preparar',
     description:
-      'Creamos materiales claros, prácticos y accesibles a partir de sus necesidades reales.',
+      'Elaborar materiales informativos claros, prácticos y accesibles a partir de las necesidades reales identificadas junto a las familias.',
   },
   {
     number: 3,
-    title: 'Compartimos',
+    title: 'Compartir',
     description:
-      'Realizamos una primera actividad educativa gratuita orientada a las familias participantes.',
+      'Realizar una primera actividad informativa específica gratuita orientada a las familias participantes.',
   },
   {
     number: 4,
-    title: 'Mejoramos',
+    title: 'Mejorar',
     description:
-      'Evaluamos la utilidad, comprensión y accesibilidad de los recursos para seguir mejorándolos.',
+      'Evaluar la utilidad, comprensión y accesibilidad de los recursos para seguir adaptándolos.',
   },
 ];
 
@@ -250,7 +417,7 @@ export const PUBLISHED_GUIDES: GuideArticle[] = [
       {
         heading: '3. Señales de alerta: ¿cuándo pedir valoración profesional?',
         paragraphs: [
-          'La educación alimentaria comunitaria nunca sustituye la consulta clínica. Conviene solicitar valoración en pediatría, medicina de familia, gastroenterología o nutrición clínica colegiada ante cualquiera de estas señales:',
+          'La información alimentaria nunca sustituye la consulta clínica. Conviene solicitar valoración en pediatría, medicina de familia, gastroenterología o nutrición clínica colegiada ante cualquiera de estas señales:',
           '• Pérdida de peso, estancamiento ponderal o fatiga inusual. • Exclusión completa de grupos enteros de alimentos durante periodos prolongados. • Tos frecuente, atragantamientos, arcadas intensas o dolor al tragar. • Estreñimiento severo, diarrea persistente, dolor abdominal recurrente o vómitos.',
         ],
       },
@@ -346,22 +513,22 @@ export const PUBLISHED_GUIDES: GuideArticle[] = [
   },
   {
     id: 'diferencia-educacion-alimentaria-y-tratamiento-nutricional',
-    title: 'Diferencia entre educación alimentaria y tratamiento nutricional',
+    title: 'Diferencia entre información alimentaria y tratamiento nutricional',
     slug: 'diferencia-educacion-alimentaria-y-tratamiento-nutricional',
     category: 'Transparencia y Rigor',
     date: 'Noviembre de 2026',
     readTime: '4 min de lectura',
     author: 'Asociación NutriDiversa',
     excerpt:
-      'Explicación clara sobre el papel educativo y comunitario de una asociación como NutriDiversa frente al diagnóstico médico y el tratamiento nutricional clínico.',
+      'Explicación clara sobre el papel informativo y divulgativo de una asociación como NutriDiversa frente al diagnóstico médico y el tratamiento nutricional clínico.',
     simpleSummary:
-      'Explicamos con claridad qué hace NutriDiversa (información accesible, talleres y guías educativas) y qué corresponde siempre a los profesionales sanitarios (diagnósticos, tratamientos y dietas clínicas personalizadas).',
+      'Se explica con claridad cuál es el propósito de NutriDiversa (información accesible, talleres y guías informativas) y qué corresponde siempre a los profesionales sanitarios (diagnósticos, tratamientos y dietas clínicas personalizadas).',
     sections: [
       {
-        heading: '1. ¿Qué aporta la educación alimentaria comunitaria?',
+        heading: '1. ¿Qué aporta la información alimentaria accesible?',
         paragraphs: [
-          'La educación alimentaria comunitaria acerca conocimientos comprensibles, herramientas de observación cotidiana, talleres participativos y apoyos visuales para que las personas con discapacidad y sus familias dispongan de recursos útiles en su día a día.',
-          'Desde NutriDiversa escuchamos las necesidades reales de las familias, traducimos la evidencia científica a un lenguaje claro y colaboramos con entidades sociales y educativas.',
+          'La información alimentaria accesible acerca conocimientos comprensibles, herramientas de observación cotidiana, actividades participativas y apoyos visuales para que las personas con discapacidad y sus familias dispongan de recursos útiles en su día a día.',
+          'En NutriDiversa se parte de las necesidades reales de las familias para traducir la evidencia científica a un lenguaje claro y promover la colaboración con entidades sociales y educativas.',
         ],
       },
       {

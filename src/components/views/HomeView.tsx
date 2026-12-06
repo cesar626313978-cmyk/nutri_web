@@ -14,10 +14,13 @@ import {
 } from 'lucide-react';
 import { useAccessibility } from '../../context/AccessibilityContext';
 import {
+  INSTITUTIONAL_DATA,
   TRUST_BAND_ITEMS,
   WHAT_WE_DO_LINES,
   PILOT_STEPS_HOME,
+  BOARD_MEMBERS,
 } from '../../data/associationData';
+import { BibliotecaSection } from '../BibliotecaSection';
 
 interface HomeViewProps {
   showPilotInHero?: boolean;
@@ -31,11 +34,15 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
     navigateTo(path);
   };
 
-  const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string, fallbackPath: string) => {
+  const scrollToSection = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId: string,
+    fallbackPath: string
+  ) => {
     e.preventDefault();
     const el = document.getElementById(sectionId);
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     } else {
       navigateTo(fallbackPath);
     }
@@ -55,48 +62,54 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
     <HeartHandshake key="enf" className="w-5 h-5 text-[#1D3532] shrink-0" aria-hidden="true" />,
   ];
 
-  // Tarjeta secundaria del lanzamiento del piloto (preparada con showPilotInHero = true)
+  // Tarjeta secundaria visible al entrar, con MENOR tamaño y peso visual/contraste que el titular general
   const renderSecondaryPilotCard = () => (
     <aside
-      aria-label="Lanzamiento del primer proyecto piloto"
-      className="bg-white rounded-2xl border border-[#E6E2D8] border-t-4 border-t-[#D96820] shadow-xs p-5 sm:p-6 space-y-3"
+      aria-label="Tarjeta secundaria del primer proyecto piloto"
+      className="bg-white/95 rounded-2xl border border-[#1D3532]/20 border-t-4 border-t-[#D96820] shadow-xs p-5 space-y-2.5"
     >
-      {/* Etiqueta obligatoria y pregunta obligatoria juntas y visibles antes del título */}
-      <div className="space-y-1">
-        <p className="uppercase tracking-[0.08em] text-xs font-bold text-[#A94F1D]">
-          PRIMER PROYECTO PILOTO
+      <div className="space-y-0.5">
+        <p className="uppercase tracking-[0.06em] text-xs font-bold text-[#A94F1D]">
+          Primer proyecto piloto
         </p>
-        <p className="text-sm sm:text-base font-medium text-[#1D3532]">
+        <p className="text-sm font-bold text-[#1D3532]">
           ¿Quieres conocerlo?
         </p>
       </div>
 
-      {/* Título de la tarjeta (H2 secundario, claramente menor que el H1 general) */}
-      <h2 className="font-serif text-lg sm:text-xl font-bold text-[#1D3532] leading-snug">
-        Alimentación y autismo en familias con menores de 6 a 12 años
+      {/* Título con menor tamaño que el H1 dominante */}
+      <h2 className="text-base sm:text-lg font-bold text-[#1D3532] leading-snug">
+        Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años
       </h2>
 
-      {/* Resumen breve de contexto */}
-      <p className="text-sm sm:text-[0.95rem] text-[#20282E] leading-relaxed">
-        En preparación en la provincia de Alicante · Variedad de alimentos, texturas y rutinas.
+      <p className="text-sm text-[#20282E] leading-relaxed">
+        Se está preparando en Alicante un proyecto informativo para conocer las experiencias de las
+        familias ante las dificultades alimentarias y nutricionales, la selectividad con texturas,
+        los problemas gastrointestinales frecuentes y las rutinas durante las comidas.
       </p>
 
-      {/* Botón de la tarjeta */}
-      <div className="pt-2">
+      <div className="pt-1.5 flex flex-col sm:flex-row flex-wrap gap-2">
         <a
           href="#proyecto-piloto"
           onClick={(e) => scrollToSection(e, 'proyecto-piloto', '/proyecto')}
-          className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-5 py-2.5 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-sm transition-colors"
+          className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-sm transition-colors"
         >
-          Conocer el proyecto
+          Quiero conocer el projecto
+        </a>
+        <a
+          href="/contacto?perfil=entidad"
+          onClick={(e) => handleNav(e, '/contacto?perfil=entidad')}
+          className="inline-flex items-center justify-center w-full sm:w-auto min-h-[44px] px-4 py-2 rounded-xl border border-[#1D3532] bg-white text-[#1D3532] font-bold text-sm hover:bg-[#F7F3EB] transition-colors"
+        >
+          Quiero colaborar como entidad
         </a>
       </div>
     </aside>
   );
 
   return (
-    <div className="w-full bg-white">
-      {/* Bloque opcional de Resumen sencillo cuando se activa en Opciones de lectura */}
+    <div className="w-full bg-[#F7F3EB]">
+      {/* Resumen sencillo opcional */}
       {easyReading && (
         <section
           aria-label="Resumen sencillo de la portada"
@@ -109,55 +122,51 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
                 Resumen sencillo de esta página:
               </p>
               <p className="text-base leading-relaxed max-w-[65ch]">
-                NutriDiversa es una asociación estatal sin ánimo de lucro para personas con
-                discapacidad, enfermedades raras, dependencia y sus familias. Creamos información y
-                proyectos educativos sobre alimentación accesible. Además, estamos preparando en
-                Alicante nuestro primer proyecto piloto gratuito para familias con menores autistas
-                de 6 a 12 años.
+                NutriDiversa es una asociación estatal sin ánimo de lucro de reciente creación con
+                sede en Alicante. Su propósito es ofrecer información alimentaria accesible, una
+                biblioteca de recursos fiables y proyectos informativos para personas con
+                discapacidad, sus familias y quienes las acompañan. Su primer proyecto piloto en
+                Alicante se dirige a familias de menores y jóvenes autistas de 6 a 17 años.
               </p>
             </div>
           </div>
         </section>
       )}
 
-      {/* FRANJA 2: PRIMERA PANTALLA (HERO ASIMÉTRICO: IDENTIDAD DOMINANTE + TARJETA SECUNDARIA DEL PILOTO) */}
+      {/* 2) PRIMERA PANTALLA (Fondo crema #F7F3EB, 50% titular general dominante + botones grandes / 50% imagen ecosistema integrada directamente en la página sin contenedor div) */}
       <section
         aria-labelledby="hero-heading"
-        className="bg-[#F7F3EB] border-b border-[#E6E2D8] py-10 sm:py-14 lg:py-18"
+        className="bg-[#F7F3EB] border-b border-[#1D3532]/15 py-10 sm:py-14 lg:py-16"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Columna Izquierda Dominante (62%-65% -> 8 de 12 columnas) */}
-            <div className={showPilotInHero ? 'lg:col-span-8 space-y-5' : 'lg:col-span-12 space-y-5'}>
-              <p className="uppercase tracking-[0.1em] text-xs sm:text-[0.85rem] font-bold text-[#A94F1D]">
-                ASOCIACIÓN DE NUTRICIÓN INCLUSIVA Y DISCAPACIDAD
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Mitad Izquierda (6 de 12 columnas): Identidad general de NutriDiversa + Botones más grandes */}
+            <div className="lg:col-span-6 space-y-6">
+              <p className="uppercase tracking-[0.08em] text-xs sm:text-sm font-bold text-[#A94F1D]">
+                Asociación de nutrición inclusiva y discapacidad
               </p>
 
-              {/* Titular Principal H1 (el texto más grande de toda la portada) */}
+              {/* Titular dominante (el más grande de toda la portada) */}
               <h1
                 id="hero-heading"
-                className="font-serif text-3xl sm:text-4xl lg:text-[3.1rem] font-bold text-[#1D3532] leading-[1.12]"
+                className="text-3xl sm:text-4xl lg:text-[3.25rem] font-bold text-[#1D3532] leading-[1.12]"
               >
                 Alimentación y nutrición accesibles para personas con discapacidad y sus familias
               </h1>
 
-              <p className="font-serif text-lg sm:text-xl font-medium text-[#1D3532]/90">
-                Una alimentación más comprensible y accesible para cada familia
+              {/* Texto breve transparente */}
+              <p className="text-base sm:text-[1.2rem] text-[#20282E] leading-[1.6] max-w-[62ch]">
+                Impulsamos información, recursos y proyectos informativos que tienen en cuenta
+                distintas necesidades de apoyo, partiendo de la escucha a las personas, a sus
+                familias y a quienes las acompañan.
               </p>
 
-              <p className="text-base sm:text-[1.1rem] text-[#20282E] leading-[1.6] max-w-[65ch]">
-                Somos una asociación estatal sin ánimo de lucro para personas con discapacidad,
-                enfermedades raras, dependencia y sus familias. Creamos información, recursos y
-                proyectos educativos que tienen en cuenta distintas necesidades de apoyo. Escuchamos
-                a las personas, a sus familias y a quienes las acompañan.
-              </p>
-
-              {/* Botones principales (alineados horizontalmente en escritorio, ancho completo en móvil) */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              {/* Botones más grandes y visibles después del texto */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-3">
                 <a
                   href="#que-hacemos"
                   onClick={(e) => scrollToSection(e, 'que-hacemos', '/que-hacemos')}
-                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#1D3532] hover:bg-[#176B50] text-white font-bold text-base transition-colors shadow-xs"
+                  className="inline-flex items-center justify-center min-h-[56px] px-8 py-4 rounded-2xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-lg sm:text-xl transition-colors shadow-sm"
                 >
                   Conocer NutriDiversa
                 </a>
@@ -165,41 +174,43 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
                 <a
                   href="#participa"
                   onClick={(e) => scrollToSection(e, 'participa', '/contacto')}
-                  className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1D3532] bg-transparent text-[#1D3532] font-bold text-base hover:bg-[#1D3532]/5 transition-colors"
+                  className="inline-flex items-center justify-center min-h-[56px] px-8 py-4 rounded-2xl border-2 border-[#1D3532] bg-white/90 text-[#1D3532] font-bold text-lg sm:text-xl hover:bg-[#EAF5EF] transition-colors"
                 >
                   Cómo colaborar
                 </a>
               </div>
+
+              {showPilotInHero && <div className="pt-4">{renderSecondaryPilotCard()}</div>}
             </div>
 
-            {/* Columna Derecha Secundaria (35%-38% -> 4 de 12 columnas) */}
-            {showPilotInHero && (
-              <div className="lg:col-span-4">
-                {renderSecondaryPilotCard()}
-              </div>
-            )}
+            {/* Mitad Derecha (6 de 12 columnas): Imagen oficial integrada directamente en la página sin ningún recuadro, borde ni fondo de contenedor */}
+            <img
+              src={INSTITUTIONAL_DATA.heroDiagramUrl}
+              alt="Esquema de la comunidad NutriDiversa: Personas con discapacidad, Familias, Personas cuidadoras y Entidades y profesionales en torno a la Asociación de Nutrición en la Discapacidad"
+              className="lg:col-span-6 w-full max-w-[560px] lg:max-w-none mx-auto h-auto object-contain mix-blend-multiply"
+            />
           </div>
         </div>
       </section>
 
-      {/* FRANJA 3: BANDA DE CONFIANZA (DATOS VERIFICADOS) */}
+      {/* 3) CONFIANZA: datos verificados breves (sin dirección de vivienda particular) */}
       <section
         aria-label="Datos verificados de la asociación"
-        className="bg-[#EAF5EF] border-b border-[#E6E2D8] py-6"
+        className="bg-white border-b border-[#1D3532]/15 py-6"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {TRUST_BAND_ITEMS.map((item, idx) => (
               <div
                 key={item.label}
-                className="bg-white/80 rounded-xl border border-[#E6E2D8] p-4 flex items-start gap-3"
+                className="bg-[#F7F3EB] rounded-xl border border-[#1D3532]/15 p-4 flex items-start gap-3"
               >
                 <div className="mt-0.5">{trustIcons[idx]}</div>
                 <div className="space-y-0.5">
                   <p className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
                     {item.label}
                   </p>
-                  <p className="text-sm font-medium text-[#20282E] leading-snug">{item.value}</p>
+                  <p className="text-sm font-bold text-[#20282E] leading-snug">{item.value}</p>
                 </div>
               </div>
             ))}
@@ -207,36 +218,40 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
         </div>
       </section>
 
-      {/* FRANJA 4: QUÉ HACEMOS (#que-hacemos) */}
+      {/* 4) QUÉ HACEMOS (#que-hacemos) */}
       <section
         id="que-hacemos"
         aria-labelledby="que-hacemos-heading"
-        className="bg-white border-b border-[#E6E2D8] py-14 sm:py-20"
+        className="bg-[#F7F3EB] border-b border-[#1D3532]/15 py-14 sm:py-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="max-w-3xl space-y-3">
-            <p className="uppercase tracking-[0.1em] text-xs sm:text-[0.85rem] font-bold text-[#A94F1D]">
-              QUÉ HACEMOS · LÍNEAS DE ACTUACIÓN ESTATAL
+            <p className="uppercase tracking-[0.08em] text-xs sm:text-sm font-bold text-[#A94F1D]">
+              Qué hacemos
             </p>
             <h2
               id="que-hacemos-heading"
-              className="font-serif text-2xl sm:text-3xl lg:text-[2.35rem] font-bold text-[#1D3532] leading-[1.15]"
+              className="text-2xl sm:text-3xl lg:text-[2.35rem] font-bold text-[#1D3532] leading-[1.2]"
             >
               Trabajamos para que la información alimentaria sea comprensible y útil
             </h2>
+            <p className="text-base text-[#20282E] leading-relaxed">
+              Como asociación de reciente creación, NutriDiversa estructura su actividad en torno a
+              cuatro líneas de propósito para acercar información fiable y comprensible:
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {WHAT_WE_DO_LINES.map((line, index) => (
               <div
                 key={line.id}
-                className="bg-[#FFFDF8] rounded-2xl border border-[#E6E2D8] p-6 space-y-4 flex flex-col justify-between"
+                className="bg-white rounded-2xl border border-[#1D3532]/20 p-6 space-y-4 flex flex-col justify-between shadow-2xs"
               >
                 <div className="space-y-3.5">
                   <div className="w-12 h-12 rounded-xl bg-[#EAF5EF] flex items-center justify-center">
                     {lineIcons[index]}
                   </div>
-                  <h3 className="font-serif text-xl font-bold text-[#1D3532] leading-snug">
+                  <h3 className="text-xl font-bold text-[#1D3532] leading-snug">
                     {line.title}
                   </h3>
                   <p className="text-base text-[#20282E] leading-relaxed">{line.description}</p>
@@ -244,54 +259,93 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
               </div>
             ))}
           </div>
-
-          {!showPilotInHero && (
-            <div className="pt-4 max-w-xl">
-              {renderSecondaryPilotCard()}
-            </div>
-          )}
         </div>
       </section>
 
-      {/* FRANJA 5: SECCIÓN COMPLETA DEL PRIMER PROYECTO PILOTO (#proyecto-piloto) */}
+      {/* 5) BIBLIOTECA NUTRIDIVERSA (#biblioteca) */}
+      <BibliotecaSection />
+
+      {/* 6) PRIMER PROYECTO PILOTO: sección ampliada con contexto, destinatarios (menores y jóvenes de 6 a 17 años), ubicación (Alicante), participación y colaboración */}
       <section
         id="proyecto-piloto"
         aria-labelledby="piloto-completo-heading"
-        className="bg-[#F7F3EB] border-b border-[#E6E2D8] py-14 sm:py-20"
+        className="bg-[#F7F3EB] border-b border-[#1D3532]/15 py-14 sm:py-20"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-3xl border border-[#E6E2D8] border-t-4 border-t-[#D96820] p-6 sm:p-10 lg:p-12 shadow-xs space-y-8">
+          <div className="bg-white rounded-3xl border border-[#1D3532]/20 border-t-4 border-t-[#D96820] p-6 sm:p-10 lg:p-12 shadow-sm space-y-8">
             <div className="max-w-3xl space-y-3">
-              {/* Etiqueta superior obligatoria y pregunta obligatoria previa al título */}
               <div className="space-y-1">
-                <p className="uppercase tracking-[0.1em] text-xs sm:text-[0.85rem] font-bold text-[#A94F1D]">
-                  PRIMER PROYECTO PILOTO
+                <p className="uppercase tracking-[0.08em] text-xs sm:text-sm font-bold text-[#A94F1D]">
+                  Primer proyecto piloto
                 </p>
-                <p className="text-base sm:text-lg font-medium text-[#1D3532]">
+                <p className="text-base sm:text-lg font-bold text-[#1D3532]">
                   ¿Quieres conocerlo?
                 </p>
               </div>
 
               <h2
                 id="piloto-completo-heading"
-                className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#1D3532] leading-[1.15]"
+                className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#1D3532] leading-[1.2]"
               >
-                Alimentación y autismo en familias con menores de 6 a 12 años
+                Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años
               </h2>
 
               <p className="text-base sm:text-[1.1rem] text-[#20282E] leading-[1.6] max-w-[65ch]">
-                Estamos preparando en Alicante un proyecto educativo para conocer las experiencias
-                de las familias con la variedad de alimentos, las texturas y las rutinas durante las
+                Se está preparando en Alicante un proyecto informativo para conocer las experiencias
+                de las familias ante las dificultades alimentarias y nutricionales, la selectividad
+                con texturas, los problemas gastrointestinales frecuentes y las rutinas durante las
                 comidas.
               </p>
             </div>
 
-            {/* Desarrollo claro en 4 pasos (Cómo funcionará) */}
+            {/* Datos clave de contexto, destinatarios, ubicación y participación */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/15 p-5 space-y-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
+                  Destinatarios
+                </p>
+                <p className="text-base font-bold text-[#1D3532]">
+                  Familias de menores y jóvenes de 6 a 17 años
+                </p>
+                <p className="text-sm text-[#20282E] leading-relaxed">
+                  Dirigido a madres, padres, tutores legales y personas cuidadoras de menores y
+                  jóvenes autistas de 6 a 17 años.
+                </p>
+              </div>
+
+              <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/15 p-5 space-y-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
+                  Ubicación y modalidad
+                </p>
+                <p className="text-base font-bold text-[#1D3532]">
+                  Provincia de Alicante · 100 % gratuito
+                </p>
+                <p className="text-sm text-[#20282E] leading-relaxed">
+                  Iniciativa piloto en fase de preparación en Alicante con participación gratuita
+                  para las familias e implicación de entidades colaboradoras.
+                </p>
+              </div>
+
+              <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/15 p-5 space-y-1.5">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
+                  Alcance educativo
+                </p>
+                <p className="text-base font-bold text-[#1D3532]">
+                  Información alimentaria
+                </p>
+                <p className="text-sm text-[#20282E] leading-relaxed">
+                  No ofrece diagnósticos médicos, dietas personalizadas ni tratamientos clínicos, y
+                  no sustituye la atención sanitaria.
+                </p>
+              </div>
+            </div>
+
+            {/* Desarrollo en 4 pasos */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {PILOT_STEPS_HOME.map((step) => (
                 <div
                   key={step.number}
-                  className="bg-[#FFFDF8] rounded-2xl border border-[#E6E2D8] p-5 space-y-2.5"
+                  className="bg-[#EAF5EF]/60 rounded-2xl border border-[#1D3532]/15 p-5 space-y-2.5"
                 >
                   <div className="flex items-center gap-3">
                     <span
@@ -300,7 +354,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
                     >
                       {step.number}
                     </span>
-                    <h3 className="font-serif text-lg font-bold text-[#1D3532]">
+                    <h3 className="text-lg font-bold text-[#1D3532]">
                       {step.number}. {step.title}
                     </h3>
                   </div>
@@ -311,14 +365,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
               ))}
             </div>
 
-            {/* Nota de alcance sanitario */}
-            <div className="bg-[#EAF5EF] border border-[#1D3532]/20 border-l-4 border-l-[#1D3532] rounded-xl p-4 text-sm sm:text-base text-[#20282E] leading-relaxed">
-              <strong className="font-bold text-[#1D3532]">Alcance educativo: </strong>
-              Proyecto exclusivamente educativo y comunitario en fase de preparación. No ofrece
-              diagnósticos médicos, dietas personalizadas ni tratamientos clínicos.
-            </div>
-
-            {/* Dos botones de acción claros (con texto autoexplicativo) */}
+            {/* Botones obligatorios: "Quiero conocer el proyecto" y "Quiero colaborar como entidad" */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
               <a
                 href="/proyecto"
@@ -331,7 +378,7 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
               <a
                 href="/contacto?perfil=entidad"
                 onClick={(e) => handleNav(e, '/contacto?perfil=entidad')}
-                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1D3532] bg-white text-[#1D3532] font-bold text-base hover:bg-[#F7F3EB] transition-colors"
+                className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1D3532] bg-white text-[#1D3532] font-bold text-base hover:bg-[#EAF5EF] transition-colors"
               >
                 Quiero colaborar como entidad
               </a>
@@ -340,43 +387,43 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
         </div>
       </section>
 
-      {/* FRANJA 6: PARTICIPA Y CONTACTO SEGMENTADO (#participa) */}
+      {/* 7) PARTICIPA Y CONTACTO (#participa) + RESUMEN INSTITUCIONAL Y JUNTA DIRECTIVA */}
       <section
         id="participa"
         aria-labelledby="participa-heading"
         className="bg-white py-14 sm:py-20"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
-            <p className="uppercase tracking-[0.1em] text-xs sm:text-[0.85rem] font-bold text-[#A94F1D]">
-              PARTICIPA CON NUTRIDIVERSA
+            <p className="uppercase tracking-[0.08em] text-xs sm:text-sm font-bold text-[#A94F1D]">
+              Participa y contacto
             </p>
             <h2
               id="participa-heading"
-              className="font-serif text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#1D3532] leading-[1.15]"
+              className="text-2xl sm:text-3xl lg:text-[2.25rem] font-bold text-[#1D3532] leading-[1.2]"
             >
-              Dos vías directas para participar o colaborar
+              Vías directas para familias, entidades y personas asociadas
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {/* Ruta 1 — Soy familiar */}
-            <div className="bg-[#FFFDF8] rounded-2xl border border-[#E6E2D8] p-7 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/20 p-7 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-[#EAF5EF] flex items-center justify-center text-[#1D3532]">
                   <Users className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-[#1D3532]">Soy familiar</h3>
+                <h3 className="text-2xl font-bold text-[#1D3532]">Soy familiar</h3>
                 <p className="text-base text-[#20282E] leading-relaxed max-w-[60ch]">
                   Quiero recibir aviso e información cuando se abra la participación del proyecto
-                  piloto en Alicante.
+                  piloto en Alicante para familias de menores y jóvenes de 6 a 17 años.
                 </p>
               </div>
               <div>
                 <a
                   href="/contacto?perfil=familia"
                   onClick={(e) => handleNav(e, '/contacto?perfil=familia')}
-                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#1D3532] hover:bg-[#176B50] text-white font-bold text-base transition-colors"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-base transition-colors"
                 >
                   Solicitar información para familias
                 </a>
@@ -384,12 +431,12 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
             </div>
 
             {/* Ruta 2 — Represento a una entidad o soy profesional */}
-            <div className="bg-[#FFFDF8] rounded-2xl border border-[#E6E2D8] p-7 sm:p-8 flex flex-col justify-between space-y-6">
+            <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/20 p-7 sm:p-8 flex flex-col justify-between space-y-6">
               <div className="space-y-4">
                 <div className="w-12 h-12 rounded-xl bg-[#EAF5EF] flex items-center justify-center text-[#1D3532]">
                   <Building2 className="w-6 h-6" aria-hidden="true" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold text-[#1D3532]">
+                <h3 className="text-2xl font-bold text-[#1D3532]">
                   Represento a una entidad o soy profesional
                 </h3>
                 <p className="text-base text-[#20282E] leading-relaxed max-w-[60ch]">
@@ -401,11 +448,83 @@ export const HomeView: React.FC<HomeViewProps> = ({ showPilotInHero = true }) =>
                 <a
                   href="/contacto?perfil=entidad"
                   onClick={(e) => handleNav(e, '/contacto?perfil=entidad')}
-                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1D3532] bg-white text-[#1D3532] font-bold text-base hover:bg-[#F7F3EB] transition-colors"
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl border-2 border-[#1D3532] bg-white text-[#1D3532] font-bold text-base hover:bg-[#EAF5EF] transition-colors"
                 >
                   Proponer colaboración institucional
                 </a>
               </div>
+            </div>
+
+            {/* Ruta 3 — NutriDiversa te escucha */}
+            <div className="bg-[#F7F3EB] rounded-2xl border border-[#1D3532]/20 p-7 sm:p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <div className="w-12 h-12 rounded-xl bg-[#EAF5EF] flex items-center justify-center text-[#1D3532]">
+                  <MessageSquareHeart className="w-6 h-6 text-[#D96820]" aria-hidden="true" />
+                </div>
+                <h3 className="text-2xl font-bold text-[#1D3532]">NutriDiversa te escucha</h3>
+                <p className="text-base text-[#20282E] leading-relaxed max-w-[60ch]">
+                  ¿Qué dudas sobre alimentación aparecen en vuestro día a día? Queremos conocer qué temas
+                  interesan a las familias para preparar recursos y actividades educativas. Empezamos por la
+                  alimentación y el autismo.
+                </p>
+              </div>
+              <div>
+                <a
+                  href="/nutridiversa-te-escucha"
+                  onClick={(e) => handleNav(e, '/nutridiversa-te-escucha')}
+                  className="inline-flex items-center justify-center w-full sm:w-auto min-h-[48px] px-6 py-3 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-base transition-colors"
+                >
+                  Ver la encuesta sobre alimentación y autismo
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Bloque institucional de transparencia y Junta Directiva literal en portada */}
+          <div className="bg-[#EAF5EF] rounded-2xl border border-[#1D3532]/20 p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
+                  Gobernanza y Transparencia Institucional
+                </p>
+                <h3 className="text-xl sm:text-2xl font-bold text-[#1D3532]">
+                  Junta Directiva de la Asociación NutriDiversa
+                </h3>
+                <p className="text-sm sm:text-base text-[#20282E]">
+                  NIF G22670707 · Registro Nacional de Asociaciones nº 632919 · Sede en Alicante ·{' '}
+                  <a
+                    href="mailto:info@nutridiversa.org"
+                    className="underline font-bold text-[#1D3532]"
+                  >
+                    info@nutridiversa.org
+                  </a>
+                </p>
+              </div>
+              <div>
+                <a
+                  href="/conocenos"
+                  onClick={(e) => handleNav(e, '/conocenos')}
+                  className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-xl bg-[#1D3532] hover:bg-[#A94F1D] text-white font-bold text-sm transition-colors"
+                >
+                  Conócenos y Transparencia
+                </a>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {BOARD_MEMBERS.map((member) => (
+                <div
+                  key={member.role}
+                  className="bg-white rounded-xl border border-[#1D3532]/15 p-4 space-y-1"
+                >
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
+                    {member.role}
+                  </p>
+                  <p className="text-sm sm:text-base font-bold text-[#1D3532] leading-snug">
+                    {member.name}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </div>

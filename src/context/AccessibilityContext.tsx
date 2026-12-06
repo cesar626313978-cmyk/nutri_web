@@ -11,7 +11,7 @@ const ROUTE_SEO_MAP: Record<RoutePath, RouteSEO> = {
   '/': {
     title: 'NutriDiversa | Alimentación y nutrición accesibles para personas con discapacidad y sus familias',
     description:
-      'Asociación estatal sin ánimo de lucro de nutrición inclusiva y discapacidad (RNA 632919). Información, recursos y proyectos educativos para personas con discapacidad y familias.',
+      'Asociación estatal sin ánimo de lucro de nutrición inclusiva y discapacidad (RNA 632919, Sede en Alicante). Información, Biblioteca NutriDiversa y proyectos educativos.',
     announceText: 'Página de inicio. NutriDiversa: Asociación de Nutrición en la Discapacidad.',
   },
   '/que-hacemos': {
@@ -20,23 +20,47 @@ const ROUTE_SEO_MAP: Record<RoutePath, RouteSEO> = {
       'Conoce las cuatro líneas de actuación de NutriDiversa: información accesible, escucha y participación, educación alimentaria y trabajo con entidades en toda España.',
     announceText: 'Qué hacemos: líneas de actuación y colectivos.',
   },
-  '/proyecto': {
-    title: 'Primer proyecto piloto: Alimentación y autismo (6 a 12 años) | NutriDiversa',
+  '/biblioteca': {
+    title: 'Biblioteca NutriDiversa: recursos fiables para familias y profesionales | NutriDiversa',
     description:
-      'Primer proyecto piloto educativo en preparación en la provincia de Alicante para familias con menores autistas de 6 a 12 años.',
-    announceText: 'Primer proyecto piloto: Alimentación y autismo en familias con menores de 6 a 12 años.',
+      'Selección inicial de guías, informes y portales de organismos públicos y entidades estatales especializadas en alimentación, discapacidad, autismo y enfermedades raras.',
+    announceText: 'Biblioteca NutriDiversa: recursos fiables para familias, personas con discapacidad y profesionales.',
+  },
+  '/proyecto': {
+    title: 'Primer proyecto piloto: Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años | NutriDiversa',
+    description:
+      'Primer proyecto piloto educativo en preparación en la provincia de Alicante para familias de menores y jóvenes autistas de 6 a 17 años.',
+    announceText: 'Primer proyecto piloto: Alimentación y autismo en familias de menores y jóvenes de 6 a 17 años.',
+  },
+  '/nutridiversa-te-escucha': {
+    title: 'NutriDiversa te escucha: Encuesta sobre alimentación y autismo | NutriDiversa',
+    description:
+      'Encuesta anónima dirigida a personas adultas que cuidan a niños, niñas y adolescentes autistas de 6 a 17 años.',
+    announceText: 'NutriDiversa te escucha: Encuesta pública anónima sobre alimentación y autismo.',
+  },
+  '/te-escucha': {
+    title: 'NutriDiversa te escucha: Encuesta sobre alimentación y autismo | NutriDiversa',
+    description:
+      'Encuesta anónima dirigida a personas adultas que cuidan a niños, niñas y adolescentes autistas de 6 a 17 años.',
+    announceText: 'NutriDiversa te escucha: Encuesta pública anónima sobre alimentación y autismo.',
+  },
+  '/participa': {
+    title: 'Participa y colabora con NutriDiversa | NutriDiversa',
+    description:
+      'Vías de participación para familias, entidades colaboradoras, profesionales, voluntariado y personas asociadas de NutriDiversa.',
+    announceText: 'Participa y colabora con NutriDiversa.',
   },
   '/recursos': {
-    title: 'Recursos y guías de educación alimentaria accesible | NutriDiversa',
+    title: 'Biblioteca NutriDiversa y recursos educativos | NutriDiversa',
     description:
-      'Guías divulgativas y recursos prácticos sobre selectividad alimentaria, texturas, observación de comidas y educación alimentaria comunitaria.',
-    announceText: 'Recursos y guías de educación alimentaria accesible.',
+      'Biblioteca de recursos fiables y guías divulgativas sobre alimentación inclusiva, discapacidad, autismo y enfermedades raras.',
+    announceText: 'Biblioteca NutriDiversa y recursos de educación alimentaria accesible.',
   },
   '/guias': {
-    title: 'Recursos y guías de educación alimentaria accesible | NutriDiversa',
+    title: 'Biblioteca NutriDiversa y recursos educativos | NutriDiversa',
     description:
-      'Guías divulgativas y recursos prácticos sobre selectividad alimentaria, texturas, observación de comidas y educación alimentaria comunitaria.',
-    announceText: 'Recursos y guías de educación alimentaria accesible.',
+      'Biblioteca de recursos fiables y guías divulgativas sobre alimentación inclusiva, discapacidad, autismo y enfermedades raras.',
+    announceText: 'Biblioteca NutriDiversa y recursos de educación alimentaria accesible.',
   },
   '/conocenos': {
     title: 'Conócenos, Junta Directiva y Transparencia | NutriDiversa',
@@ -59,7 +83,7 @@ const ROUTE_SEO_MAP: Record<RoutePath, RouteSEO> = {
   '/transparencia': {
     title: 'Transparencia, Junta Directiva, Estatutos y datos registrales | NutriDiversa',
     description:
-      'Datos registrales oficiales (RNA 632919, NIF G22670707), Junta Directiva, Estatutos y documentación institucional de NutriDiversa.',
+      'Datos registrales oficiales (RNA 632919, NIF G22670707, Sede en Alicante), Junta Directiva, Estatutos y documentación institucional de NutriDiversa.',
     announceText: 'Portal de transparencia, estatutos y datos registrales.',
   },
   '/privacidad': {
@@ -91,7 +115,7 @@ const ROUTE_SEO_MAP: Record<RoutePath, RouteSEO> = {
 function normalizePath(rawPath: string): RoutePath {
   const clean = rawPath.split('?')[0].split('#')[0].replace(/\/+$/, '') || '/';
   if (clean === '/servicios') return '/proyecto';
-  if (clean === '/actualidad' || clean === '/guias') return '/recursos';
+  if (clean === '/actualidad' || clean === '/guias' || clean === '/recursos') return '/biblioteca';
   if (clean === '/asociacion' || clean === '/colabora' || clean === '/socios') return '/conocenos';
   if (clean in ROUTE_SEO_MAP) {
     return clean as RoutePath;
@@ -431,7 +455,7 @@ export const AccessibilityProvider: React.FC<{ children: ReactNode }> = ({ child
     (routeWithOptionalQuery: string) => {
       const [pathAndQuery, hashPart] = routeWithOptionalQuery.split('#');
       const [pathPart, queryPart] = pathAndQuery.split('?');
-      const normalized = normalizePath(pathPart);
+      const normalized = normalizePath(pathPart || '/');
 
       if (queryPart) {
         const profile = extractProfileFromSearch(`?${queryPart}`);
@@ -464,7 +488,7 @@ export const AccessibilityProvider: React.FC<{ children: ReactNode }> = ({ child
             } else {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
-          }, 60);
+          }, 80);
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }

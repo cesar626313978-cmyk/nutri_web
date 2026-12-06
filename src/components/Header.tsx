@@ -8,7 +8,7 @@ import {
   Check,
 } from 'lucide-react';
 import { useAccessibility } from '../context/AccessibilityContext';
-import { RoutePath, TextScale } from '../types';
+import { TextScale } from '../types';
 import { INSTITUTIONAL_DATA } from '../data/associationData';
 
 export const Header: React.FC = () => {
@@ -31,13 +31,16 @@ export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
-  const navItems: { label: string; path: RoutePath }[] = [
-    { label: 'Inicio', path: '/' },
-    { label: 'Qué hacemos', path: '/que-hacemos' },
-    { label: 'Proyecto piloto', path: '/proyecto' },
-    { label: 'Recursos', path: '/recursos' },
-    { label: 'Conócenos', path: '/conocenos' },
-    { label: 'Contacto', path: '/contacto' },
+  // Orden exacto de la Auditoría portada 22/11/2026:
+  // Inicio, Qué hacemos, Biblioteca (#biblioteca), Proyecto piloto, Participa, Conócenos y Contacto.
+  const navItems: { label: string; href: string; matchRoute?: string }[] = [
+    { label: 'Inicio', href: '/', matchRoute: '/' },
+    { label: 'Qué hacemos', href: '/#que-hacemos', matchRoute: '/que-hacemos' },
+    { label: 'Biblioteca', href: '/#biblioteca', matchRoute: '/biblioteca' },
+    { label: 'Proyecto piloto', href: '/proyecto', matchRoute: '/proyecto' },
+    { label: 'Participa', href: '/#participa', matchRoute: '/participa' },
+    { label: 'Conócenos', href: '/conocenos', matchRoute: '/conocenos' },
+    { label: 'Contacto', href: '/contacto', matchRoute: '/contacto' },
   ];
 
   useEffect(() => {
@@ -60,15 +63,28 @@ export const Header: React.FC = () => {
     };
   }, []);
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
-    navigateTo(path);
     setMobileMenuOpen(false);
+
+    // Si estamos ya en la portada y el enlace tiene un ancla (#...), desplazamiento suave sin recargar
+    if (activeRoute === '/' && href.startsWith('/#')) {
+      const targetId = href.slice(2);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        try {
+          window.history.pushState({}, '', href);
+        } catch {}
+        targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+    }
+    navigateTo(href);
   };
 
   return (
     <header
-      className="sticky top-0 z-40 w-full bg-white border-b border-[#E6E2D8] transition-colors"
+      className="sticky top-0 z-40 w-full bg-[#F7F3EB] border-b border-[#1D3532]/15 transition-colors"
       role="banner"
     >
       {/* Región viva para lectores de pantalla */}
@@ -84,44 +100,55 @@ export const Header: React.FC = () => {
         Saltar al contenido principal
       </a>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[68px] py-2 flex items-center justify-between gap-3">
-        {/* Izquierda: Logotipo Oficial Horizontal ND + Subtítulo oficial */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[72px] py-2 flex items-center justify-between gap-2">
+        {/* Izquierda: Logotipo Oficial de NutriDiversa (horizontal en escritorio, cuadrado/compacto en espacios reducidos o móvil) */}
         <a
           href="/"
-          onClick={(e) => handleLinkClick(e, '/')}
-          className="inline-flex flex-col justify-center min-h-[44px] py-1 focus:outline-none rounded-lg shrink-0"
-          aria-label="Logotipo de la Asociación NutriDiversa - Ir a Inicio"
+          onClick={(e) => handleNavClick(e, '/')}
+          className="inline-flex items-center min-h-[44px] py-1 focus:outline-none rounded-lg shrink-0"
+          aria-label="Logotipo de la Asociación NutriDiversa"
         >
-          <img
-            src={INSTITUTIONAL_DATA.logoUrl}
-            alt="Logotipo de la Asociación NutriDiversa"
-            className="h-9 sm:h-11 w-auto object-contain select-none"
-          />
-          <span className="hidden lg:block text-[11px] font-bold tracking-wide text-[#1D3532] leading-tight mt-0.5 pl-1">
-            — Asociación de Nutrición en la Discapacidad —
+          {/* Versión horizontal oficial para escritorio/tablet */}
+          <span className="hidden sm:flex flex-col justify-center">
+            <img
+              src={INSTITUTIONAL_DATA.logoUrl}
+              alt="Logotipo de la Asociación NutriDiversa"
+              className="h-10 lg:h-11 w-auto object-contain select-none"
+            />
+            <span className="hidden xl:block text-[11px] font-bold tracking-wide text-[#1D3532] leading-tight mt-0.5 pl-1">
+              — Asociación de Nutrición en la Discapacidad —
+            </span>
           </span>
+
+          {/* Versión cuadrada/compacta oficial para espacios reducidos o móvil */}
+          <img
+            src={INSTITUTIONAL_DATA.squareLogoUrl}
+            alt="Logotipo de la Asociación NutriDiversa"
+            className="sm:hidden h-12 w-auto object-contain select-none"
+          />
         </a>
 
-        {/* Centro: Menú de navegación con enlaces reales */}
+        {/* Centro: Menú de navegación en el orden exacto */}
         <nav
           aria-label="Navegación principal"
           className="hidden xl:flex items-center gap-1"
         >
           {navItems.map((item) => {
             const isActive =
-              activeRoute === item.path ||
-              (item.path === '/recursos' && activeRoute === '/guias') ||
-              (item.path === '/conocenos' && activeRoute === '/asociacion');
+              activeRoute === item.matchRoute &&
+              item.href !== '/#que-hacemos' &&
+              item.href !== '/#biblioteca' &&
+              item.href !== '/#participa';
             return (
               <a
-                key={item.path}
-                href={item.path}
-                onClick={(e) => handleLinkClick(e, item.path)}
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 rounded-lg text-[0.98rem] font-medium transition-colors ${
+                className={`inline-flex items-center justify-center min-h-[44px] px-3 py-2 rounded-xl text-[0.96rem] font-bold transition-colors ${
                   isActive
-                    ? 'bg-[#EAF5EF] text-[#1D3532] font-bold'
-                    : 'text-[#1D3532] hover:bg-[#F7F3EB]'
+                    ? 'bg-[#EAF5EF] text-[#1D3532] underline decoration-2 underline-offset-4'
+                    : 'text-[#1D3532] hover:bg-[#EAF5EF]/70'
                 }`}
               >
                 {item.label}
@@ -130,16 +157,8 @@ export const Header: React.FC = () => {
           })}
         </nav>
 
-        {/* Derecha: Botón destacado Colaborar + Opciones de lectura + Menú móvil */}
+        {/* Derecha: Opciones de lectura + Menú móvil */}
         <div className="flex items-center gap-2 shrink-0" ref={dropdownRef}>
-          <a
-            href="/conocenos#colaborar"
-            onClick={(e) => handleLinkClick(e, '/conocenos#colaborar')}
-            className="hidden sm:inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-sm sm:text-[0.95rem] transition-colors shadow-2xs"
-          >
-            Colaborar
-          </a>
-
           <div className="relative">
             <button
               type="button"
@@ -147,13 +166,13 @@ export const Header: React.FC = () => {
               aria-expanded={readingMenuOpen}
               aria-haspopup="dialog"
               aria-controls="reading-options-panel"
-              className={`inline-flex items-center gap-2 min-h-[44px] px-3 py-2 rounded-xl border text-sm font-medium transition-colors ${
+              className={`inline-flex items-center gap-2 min-h-[44px] px-3.5 py-2 rounded-xl border text-sm font-bold transition-colors ${
                 readingMenuOpen || easyReading || highContrast || fontScale !== '100' || isSpeaking
-                  ? 'bg-[#EAF5EF] border-[#1D3532] text-[#1D3532] font-bold'
-                  : 'bg-white border-[#E6E2D8] text-[#20282E] hover:bg-[#F7F3EB]'
+                  ? 'bg-[#EAF5EF] border-[#1D3532] text-[#1D3532]'
+                  : 'bg-white border-[#1D3532]/25 text-[#1D3532] hover:bg-[#EAF5EF]'
               }`}
             >
-              <SlidersHorizontal className="w-4 h-4 text-[#1D3532] shrink-0" aria-hidden="true" />
+              <SlidersHorizontal className="w-4 h-4 text-[#D96820] shrink-0" aria-hidden="true" />
               <span className="hidden md:inline">Opciones de lectura</span>
               <span className="md:hidden">Lectura</span>
             </button>
@@ -164,16 +183,16 @@ export const Header: React.FC = () => {
                 id="reading-options-panel"
                 role="dialog"
                 aria-label="Opciones de lectura y accesibilidad"
-                className="absolute right-0 mt-2 w-[300px] sm:w-[350px] max-w-[calc(100vw-1.5rem)] bg-white border border-[#E6E2D8] rounded-2xl shadow-xl p-5 z-50 space-y-5"
+                className="absolute right-0 mt-2 w-[300px] sm:w-[350px] max-w-[calc(100vw-1.5rem)] bg-white border border-[#1D3532]/25 rounded-2xl shadow-xl p-5 z-50 space-y-5"
               >
-                <div className="flex items-center justify-between border-b border-[#E6E2D8] pb-3">
-                  <h2 className="font-serif text-lg font-bold text-[#1D3532]">
+                <div className="flex items-center justify-between border-b border-[#1D3532]/15 pb-3">
+                  <h2 className="text-lg font-bold text-[#1D3532]">
                     Opciones de lectura
                   </h2>
                   <button
                     type="button"
                     onClick={() => setReadingMenuOpen(false)}
-                    className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-[#5A6670] hover:text-[#20282E] hover:bg-[#F7F3EB]"
+                    className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] -mr-2 rounded-lg text-[#20282E] hover:bg-[#F7F3EB]"
                     aria-label="Cerrar opciones de lectura"
                   >
                     <X className="w-5 h-5" aria-hidden="true" />
@@ -204,10 +223,10 @@ export const Header: React.FC = () => {
                           type="button"
                           onClick={() => setFontScale(opt.scale)}
                           aria-pressed={selected}
-                          className={`min-h-[44px] px-2 py-2 rounded-lg border text-xs sm:text-sm font-medium flex flex-col items-center justify-center transition-colors ${
+                          className={`min-h-[44px] px-2 py-2 rounded-lg border text-xs sm:text-sm font-bold flex flex-col items-center justify-center transition-colors ${
                             selected
-                              ? 'bg-[#1D3532] text-white border-[#1D3532] font-bold'
-                              : 'bg-white text-[#20282E] border-[#E6E2D8] hover:bg-[#F7F3EB]'
+                              ? 'bg-[#1D3532] text-white border-[#1D3532]'
+                              : 'bg-white text-[#20282E] border-[#1D3532]/25 hover:bg-[#F7F3EB]'
                           }`}
                         >
                           <span>{opt.label}</span>
@@ -235,7 +254,7 @@ export const Header: React.FC = () => {
                       className={`min-h-[44px] px-3 py-2 rounded-lg border text-sm text-left flex items-center justify-between transition-colors ${
                         !highContrast
                           ? 'bg-[#EAF5EF] border-[#1D3532] text-[#1D3532] font-bold'
-                          : 'bg-white border-[#E6E2D8] text-[#20282E] hover:bg-[#F7F3EB]'
+                          : 'bg-white border-[#1D3532]/25 text-[#20282E] hover:bg-[#F7F3EB]'
                       }`}
                     >
                       <span>Diseño cálido predeterminado</span>
@@ -248,7 +267,7 @@ export const Header: React.FC = () => {
                       className={`min-h-[44px] px-3 py-2 rounded-lg border text-sm text-left flex items-center justify-between transition-colors ${
                         highContrast
                           ? 'bg-black border-[#FFD700] text-[#FFD700] font-bold'
-                          : 'bg-white border-[#E6E2D8] text-[#20282E] hover:bg-[#F7F3EB]'
+                          : 'bg-white border-[#1D3532]/25 text-[#20282E] hover:bg-[#F7F3EB]'
                       }`}
                     >
                       <span>Modo alto contraste</span>
@@ -258,13 +277,13 @@ export const Header: React.FC = () => {
                 </div>
 
                 {/* 3. Resumen sencillo */}
-                <div className="pt-1 border-t border-[#E6E2D8]">
+                <div className="pt-1 border-t border-[#1D3532]/15">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <span className="block text-sm font-bold text-[#20282E]">
                         3. Resumen sencillo
                       </span>
-                      <span className="block text-xs text-[#5A6670]">
+                      <span className="block text-xs text-[#20282E]/80">
                         Muestra una explicación cotidiana al inicio de cada página.
                       </span>
                     </div>
@@ -276,7 +295,7 @@ export const Header: React.FC = () => {
                       className={`min-w-[64px] min-h-[44px] px-3 rounded-lg border text-sm font-bold transition-colors shrink-0 ${
                         easyReading
                           ? 'bg-[#1D3532] text-white border-[#1D3532]'
-                          : 'bg-[#F7F3EB] text-[#20282E] border-[#E6E2D8]'
+                          : 'bg-[#F7F3EB] text-[#20282E] border-[#1D3532]/25'
                       }`}
                     >
                       {easyReading ? 'Activo' : 'Activar'}
@@ -285,7 +304,7 @@ export const Header: React.FC = () => {
                 </div>
 
                 {/* 4. Lectura en voz alta */}
-                <div className="pt-1 border-t border-[#E6E2D8]">
+                <div className="pt-1 border-t border-[#1D3532]/15">
                   <span className="block text-sm font-bold text-[#20282E] mb-2">
                     4. Lectura en voz alta
                   </span>
@@ -295,7 +314,7 @@ export const Header: React.FC = () => {
                     className={`w-full min-h-[44px] px-4 py-2.5 rounded-lg border text-sm font-bold flex items-center justify-center gap-2 transition-colors ${
                       isSpeaking
                         ? 'bg-[#A94F1D] text-white border-[#A94F1D]'
-                        : 'bg-[#1D3532] text-white border-[#1D3532] hover:bg-[#176B50]'
+                        : 'bg-[#1D3532] text-white border-[#1D3532] hover:bg-[#A94F1D]'
                     }`}
                   >
                     {isSpeaking ? (
@@ -322,7 +341,7 @@ export const Header: React.FC = () => {
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-menu"
             aria-label={mobileMenuOpen ? 'Cerrar menú de navegación' : 'Abrir menú de navegación'}
-            className="xl:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[#E6E2D8] bg-white text-[#1D3532] hover:bg-[#F7F3EB]"
+            className="xl:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-xl border border-[#1D3532]/25 bg-white text-[#1D3532] hover:bg-[#EAF5EF]"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />
@@ -333,27 +352,24 @@ export const Header: React.FC = () => {
         </div>
       </div>
 
-      {/* Menú desplegable móvil / tablet */}
+      {/* Menú desplegable móvil limpio sin scroll horizontal */}
       {mobileMenuOpen && (
         <nav
           id="mobile-nav-menu"
           aria-label="Navegación móvil"
-          className="xl:hidden bg-white border-b border-[#E6E2D8] px-4 py-4 space-y-1.5 shadow-lg"
+          className="xl:hidden bg-white border-b border-[#1D3532]/20 px-4 py-4 space-y-1.5 shadow-lg"
         >
           {navItems.map((item) => {
-            const isActive =
-              activeRoute === item.path ||
-              (item.path === '/recursos' && activeRoute === '/guias') ||
-              (item.path === '/conocenos' && activeRoute === '/asociacion');
+            const isActive = activeRoute === item.matchRoute;
             return (
               <a
-                key={item.path}
-                href={item.path}
-                onClick={(e) => handleLinkClick(e, item.path)}
+                key={item.label}
+                href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-medium ${
+                className={`flex items-center min-h-[44px] px-4 py-2.5 rounded-xl text-base font-bold ${
                   isActive
-                    ? 'bg-[#EAF5EF] text-[#1D3532] font-bold'
+                    ? 'bg-[#EAF5EF] text-[#1D3532]'
                     : 'text-[#1D3532] hover:bg-[#F7F3EB]'
                 }`}
               >
@@ -361,15 +377,6 @@ export const Header: React.FC = () => {
               </a>
             );
           })}
-          <div className="pt-2">
-            <a
-              href="/conocenos#colaborar"
-              onClick={(e) => handleLinkClick(e, '/conocenos#colaborar')}
-              className="flex items-center justify-center w-full min-h-[48px] px-4 py-3 rounded-xl bg-[#A94F1D] text-white font-bold text-base"
-            >
-              Colaborar
-            </a>
-          </div>
         </nav>
       )}
     </header>

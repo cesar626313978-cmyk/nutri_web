@@ -1,9 +1,13 @@
 export type RoutePath =
   | '/'
   | '/que-hacemos'
+  | '/biblioteca'
   | '/proyecto'
+  | '/participa'
   | '/recursos'
   | '/guias'
+  | '/nutridiversa-te-escucha'
+  | '/te-escucha'
   | '/conocenos'
   | '/asociacion'
   | '/contacto'
@@ -23,6 +27,23 @@ export interface BoardMember {
   duty: string;
   bio: string;
   easyReadingBio?: string;
+}
+
+export interface LibraryCategory {
+  id: string;
+  anchorId: string;
+  name: string;
+}
+
+export interface LibraryResourceCard {
+  id: number;
+  categoryId: string;
+  categoryName: string;
+  entity: string;
+  title: string;
+  summary: string;
+  metadata: string;
+  url: string;
 }
 
 export interface GuideArticle {

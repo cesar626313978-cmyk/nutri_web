@@ -109,7 +109,7 @@ export const ContactoView: React.FC = () => {
             </span>
             <span className="inline-flex items-center gap-2 text-[#20282E]">
               <MapPin className="w-4 h-4 text-[#1D3532]" aria-hidden="true" />
-              <span>C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante</span>
+              <span>Sede en Alicante</span>
             </span>
           </div>
         </div>
@@ -205,16 +205,43 @@ export const ContactoView: React.FC = () => {
                 aria-hidden="true"
               />
               <div>
-                <span className="block text-base font-bold">3. Asociarse / Voluntariado</span>
+                <span className="block text-base font-bold">3. Asociarse</span>
                 <span
                   className={`block text-xs ${
                     contactProfile === 'socio' ? 'text-white/80' : 'text-[#5A6670]'
                   }`}
                 >
-                  Solicitud de alta o voluntariado
+                  Solicitud de alta como persona asociada
                 </span>
               </div>
             </button>
+          </div>
+
+          {/* Tarjeta destacada de NutriDiversa te escucha en Participa */}
+          <div className="bg-[#EAF5EF] rounded-2xl border border-[#1D3532]/25 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-2xs">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white text-[#1D3532]">
+                Nueva encuesta pública
+              </span>
+              <h2 className="font-serif text-2xl font-bold text-[#1D3532]">
+                NutriDiversa te escucha
+              </h2>
+              <p className="text-base text-[#20282E] leading-relaxed">
+                ¿Qué dudas sobre alimentación aparecen en vuestro día a día? Queremos conocer qué temas
+                interesan a las familias para preparar recursos y actividades educativas. Empezamos por la
+                alimentación y el autismo.
+              </p>
+            </div>
+            <a
+              href="/nutridiversa-te-escucha"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('/nutridiversa-te-escucha');
+              }}
+              className="inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-xl bg-[#A94F1D] hover:bg-[#1D3532] text-white font-bold text-base transition-colors shrink-0"
+            >
+              Ver la encuesta sobre alimentación y autismo
+            </a>
           </div>
 
           {/* FORMULARIO 1: FAMILIAS */}
@@ -233,8 +260,8 @@ export const ContactoView: React.FC = () => {
                   Familias interesadas en el proyecto piloto de Alicante
                 </h2>
                 <p className="text-base text-[#20282E]">
-                  Para madres, padres, tutores legales y personas cuidadoras de menores autistas de
-                  6 a 12 años en la provincia de Alicante.
+                  Para madres, padres, tutores legales y personas cuidadoras de menores y jóvenes
+                  autistas de 6 a 17 años en la provincia de Alicante.
                 </p>
               </div>
 
@@ -412,9 +439,9 @@ export const ContactoView: React.FC = () => {
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1D3532]">
                   Propuestas de colaboración institucional o técnica
                 </h2>
-                <p className="text-base text-[#20282E]">
-                  Para asociaciones, centros educativos, universidades y profesionales que deseen
-                  colaborar con NutriDiversa.
+                <p className="text-base text-[#20282E] leading-relaxed font-medium">
+                  «Si representas a una entidad o quieres proponer una actividad divulgativa o educativa,
+                  puedes enviarnos tu propuesta. El envío no supone vinculación con NutriDiversa».
                 </p>
               </div>
 
@@ -624,14 +651,13 @@ export const ContactoView: React.FC = () => {
             >
               <div className="space-y-2 border-b border-[#E6E2D8] pb-5">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
-                  FORMULARIO 3 · ASOCIARSE O VOLUNTARIADO
+                  FORMULARIO 3 · ASOCIARSE
                 </span>
                 <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1D3532]">
-                  Solicitud de alta como Persona Asociada o Voluntariado
+                  Solicitud de alta como Persona Asociada
                 </h2>
                 <p className="text-base text-[#20282E]">
-                  Inicia el trámite estatutario de admisión como persona asociada o de incorporación
-                  al voluntariado conforme a la Ley 45/2015.
+                  Inicia el trámite estatutario de admisión como persona asociada de NutriDiversa.
                 </p>
               </div>
 
@@ -643,8 +669,7 @@ export const ContactoView: React.FC = () => {
                 >
                   <CheckCircle2 className="w-6 h-6 text-[#1D3532] shrink-0 mt-0.5" aria-hidden="true" />
                   <p className="font-bold text-base sm:text-lg leading-relaxed">
-                    Hemos recibido tu solicitud. La Secretaría de NutriDiversa te responderá en un
-                    máximo de cinco días laborables.
+                    Hemos recibido tu solicitud de información o de contacto asociativo. La Secretaría de NutriDiversa te responderá en un máximo de cinco días laborables.
                   </p>
                 </div>
               ) : (
@@ -656,42 +681,22 @@ export const ContactoView: React.FC = () => {
                   }}
                   className="space-y-5"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label
-                        htmlFor="id_nombre_socio"
-                        className="block text-sm font-bold text-[#20282E] mb-1.5"
-                      >
-                        Nombre y apellidos <span className="text-[#A94F1D]">*</span>
-                      </label>
-                      <input
-                        id="id_nombre_socio"
-                        name="nombre_socio"
-                        type="text"
-                        required
-                        value={nombreSocio}
-                        onChange={(e) => setNombreSocio(e.target.value)}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#E6E2D8] bg-[#FFFDF8] text-[#20282E]"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="id_dni_socio"
-                        className="block text-sm font-bold text-[#20282E] mb-1.5"
-                      >
-                        DNI / NIE <span className="text-[#A94F1D]">*</span>
-                      </label>
-                      <input
-                        id="id_dni_socio"
-                        name="dni_socio"
-                        type="text"
-                        required
-                        value={dniSocio}
-                        onChange={(e) => setDniSocio(e.target.value)}
-                        className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#E6E2D8] bg-[#FFFDF8] text-[#20282E]"
-                      />
-                    </div>
+                  <div>
+                    <label
+                      htmlFor="id_nombre_socio"
+                      className="block text-sm font-bold text-[#20282E] mb-1.5"
+                    >
+                      Nombre y apellidos <span className="text-[#A94F1D]">*</span>
+                    </label>
+                    <input
+                      id="id_nombre_socio"
+                      name="nombre_socio"
+                      type="text"
+                      required
+                      value={nombreSocio}
+                      onChange={(e) => setNombreSocio(e.target.value)}
+                      className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#E6E2D8] bg-[#FFFDF8] text-[#20282E]"
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -747,12 +752,7 @@ export const ContactoView: React.FC = () => {
                       className="w-full min-h-[44px] px-4 py-2.5 rounded-xl border border-[#E6E2D8] bg-[#FFFDF8] text-[#20282E]"
                     >
                       <option value="Alta como Persona Asociada (Cuota promocional fundacional 2026: 10 €/año; a partir del 01/01/2027: 30 €/año)">
-                        Alta como Persona Asociada (Cuota promocional fundacional 2026: 10 €/año; a
-                        partir del 01/01/2027: 30 €/año)
-                      </option>
-                      <option value="Inscripción como Persona Voluntaria (sujeta a firma de acuerdo de incorporación según Ley 45/2015)">
-                        Inscripción como Persona Voluntaria (sujeta a firma de acuerdo de
-                        incorporación según Ley 45/2015)
+                        Alta como Persona Asociada (Cuota promocional fundacional 2026: 10 €/año; a partir del 01/01/2027: 30 €/año)
                       </option>
                     </select>
                   </div>

@@ -8,6 +8,7 @@ import { ProyectoView } from './components/views/ProyectoView';
 import { GuiasView } from './components/views/GuiasView';
 import { AsociacionView } from './components/views/AsociacionView';
 import { ContactoView } from './components/views/ContactoView';
+import { TeEscuchaView } from './components/views/TeEscuchaView';
 import {
   TransparenciaView,
   AvisoLegalView,
@@ -25,16 +26,21 @@ const MainAppContent: React.FC = () => {
         return <HomeView showPilotInHero={true} />;
       case '/que-hacemos':
         return <QueHacemosView />;
-      case '/proyecto':
-        return <ProyectoView />;
+      case '/biblioteca':
       case '/recursos':
       case '/guias':
         return <GuiasView />;
+      case '/proyecto':
+        return <ProyectoView />;
+      case '/participa':
+      case '/contacto':
+        return <ContactoView />;
+      case '/nutridiversa-te-escucha':
+      case '/te-escucha':
+        return <TeEscuchaView />;
       case '/conocenos':
       case '/asociacion':
         return <AsociacionView />;
-      case '/contacto':
-        return <ContactoView />;
       case '/transparencia':
         return <TransparenciaView />;
       case '/privacidad':
@@ -51,7 +57,7 @@ const MainAppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#20282E] transition-colors">
+    <div className="min-h-screen flex flex-col bg-[#F7F3EB] text-[#20282E] transition-colors">
       <Header />
 
       <main id="main-content" className="flex-grow focus:outline-none" tabIndex={-1}>

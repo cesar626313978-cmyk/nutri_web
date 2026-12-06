@@ -69,9 +69,9 @@ export const QueHacemosView: React.FC = () => {
             Trabajamos para que la información alimentaria sea comprensible y útil
           </h1>
           <p className="text-base sm:text-[1.1rem] text-[#20282E] leading-[1.6] max-w-[65ch]">
-            Desde NutriDiversa impulsamos líneas de educación alimentaria accesible y participativa
-            en todo el territorio nacional, teniendo en cuenta las distintas necesidades de apoyo de
-            las personas y de sus familias.
+            Como entidad de reciente creación, NutriDiversa nace con el propósito de impulsar líneas
+            de información alimentaria accesible y participativa en todo el territorio nacional,
+            teniendo en cuenta las distintas necesidades de apoyo de las personas y de sus familias.
           </p>
         </div>
       </section>

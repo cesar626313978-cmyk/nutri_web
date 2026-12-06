@@ -108,10 +108,10 @@ export const TransparenciaView: React.FC = () => {
 
               <div className="bg-[#FFFDF8] rounded-xl border border-[#E6E2D8] p-4 space-y-1">
                 <dt className="text-xs font-bold uppercase tracking-wider text-[#A94F1D]">
-                  Domicilio Social y Contacto
+                  Sede y Contacto
                 </dt>
                 <dd className="text-[#20282E]">
-                  C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante (España) ·{' '}
+                  Sede en Alicante ·{' '}
                   <a
                     href="mailto:info@nutridiversa.org"
                     className="underline font-bold text-[#1D3532]"
@@ -288,7 +288,7 @@ export const TransparenciaView: React.FC = () => {
                             Registro Nacional de Asociaciones del Ministerio del Interior, Grupo 1,
                             Sección 1, Número Nacional 632919
                           </strong>
-                          , con domicilio social en C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante. En
+                          , con sede en Alicante. En
                           cumplimiento del principio de minimización de datos del RGPD, la copia
                           informativa disocia los datos personales sensibles de las personas físicas
                           comparecientes.
@@ -372,7 +372,7 @@ export const AvisoLegalView: React.FC = () => {
                 <strong>NIF:</strong> G22670707
               </li>
               <li>
-                <strong>Domicilio social:</strong> C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante
+                <strong>Sede:</strong> Sede en Alicante
                 (España)
               </li>
               <li>
@@ -497,7 +497,7 @@ export const PrivacidadView: React.FC = () => {
                 <strong>Ámbito:</strong> Estatal
               </li>
               <li>
-                <strong>Domicilio social:</strong> C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante
+                <strong>Sede:</strong> Sede en Alicante
                 (España)
               </li>
               <li>
@@ -629,8 +629,8 @@ export const PrivacidadView: React.FC = () => {
                 className="underline font-bold text-[#1D3532]"
               >
                 info@nutridiversa.org
-              </a>{' '}
-              o al domicilio social en C/ Polop, 30, Esc. 1, 4.º O, 03015 Alicante, así como
+              </a>
+              , así como
               presentar una reclamación ante la Agencia Española de Protección de Datos (
               <a
                 href="https://www.aepd.es"
